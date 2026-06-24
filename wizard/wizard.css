@@ -1,0 +1,244 @@
+:root {
+    --bg: #f4f6f8;
+    --card: #ffffff;
+    --accent: #2e5bff;
+    --accent-dark: #1f3fb0;
+    --text: #2b3137;
+    --muted: #8a949c;
+    --border: #e2e7ec;
+    --ok: #28a745;
+    --radius: 10px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    padding: 2rem 1rem;
+}
+
+.wizard {
+    max-width: 760px;
+    margin: 0 auto;
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+}
+
+.wizard__header {
+    padding: 2rem 2rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+}
+.wizard__header h1 { font-size: 1.5rem; }
+.wizard__header p { color: var(--muted); margin-top: 0.3rem; }
+
+/* Indicator pasi */
+.steps {
+    display: flex;
+    list-style: none;
+    padding: 1.2rem 2rem;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+}
+.steps li {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+    flex: 1;
+    min-width: 90px;
+}
+.steps li span {
+    width: 26px; height: 26px;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    background: var(--border);
+    color: var(--muted);
+    font-weight: 600;
+    flex-shrink: 0;
+}
+.steps li.active { color: var(--accent); font-weight: 600; }
+.steps li.active span { background: var(--accent); color: #fff; }
+.steps li.done span { background: var(--ok); color: #fff; }
+
+/* Continut pas */
+.step { padding: 2rem; }
+.step h2 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+.hint { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.2rem; }
+
+label {
+    display: block;
+    margin-bottom: 1.1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+.req { color: #e0245e; }
+
+input, textarea, select {
+    display: block;
+    width: 100%;
+    margin-top: 0.35rem;
+    padding: 0.6rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 400;
+}
+input:focus, textarea:focus { outline: none; border-color: var(--accent); }
+input[type="color"] { height: 42px; padding: 0.2rem; cursor: pointer; }
+textarea { min-height: 90px; resize: vertical; }
+input.invalid { border-color: #e0245e; }
+
+/* Template grid */
+.template-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.template-card {
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem;
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+.template-card:hover { border-color: var(--accent); }
+.template-card.selected { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(46,91,255,0.15); }
+.template-card h3 { font-size: 1.05rem; margin-bottom: 0.4rem; }
+.template-card .preview {
+    display: block;
+    width: 100%; height: 140px;
+    border-radius: 6px; margin-bottom: 0.6rem;
+    object-fit: cover;
+    background: linear-gradient(135deg, #dfe6ef, #c4cedd);
+}
+/* Fallback cand poza nu se incarca. */
+.template-card .preview--broken { min-height: 140px; }
+.template-card a { font-size: 0.85rem; color: var(--accent); }
+
+/* Tag-uri module disponibile per tema */
+.template-card .tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+.template-card .tag {
+    font-size: 0.72rem; font-weight: 600;
+    background: rgba(46, 91, 255, 0.1); color: var(--accent);
+    padding: 0.15rem 0.55rem; border-radius: 999px;
+}
+.template-card .tag--muted { background: var(--border); color: var(--muted); font-weight: 400; }
+
+/* Module */
+.module-card {
+    display: flex; align-items: flex-start; gap: 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 8px; padding: 0.9rem 1rem; margin-bottom: 0.8rem;
+}
+.module-card input { width: auto; margin-top: 0.25rem; }
+.module-card.disabled { opacity: 0.55; }
+.module-card .meta { flex: 1; }
+.module-card .price { font-weight: 700; color: var(--accent); white-space: nowrap; }
+.badge { font-size: 0.7rem; background: var(--border); color: var(--muted); padding: 0.1rem 0.5rem; border-radius: 999px; margin-left: 0.4rem; }
+
+/* Summary */
+.summary {
+    background: #1e2329; color: #d6dee6;
+    padding: 1rem; border-radius: 8px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 0.8rem; overflow-x: auto; white-space: pre-wrap;
+}
+.publish-result {
+    margin-top: 1.2rem; padding: 1rem;
+    border-radius: 8px; background: #eafaf0; border: 1px solid var(--ok);
+}
+.publish-result.error { background: #fdeaef; border-color: #e0245e; }
+.publish-result a { font-weight: 700; }
+
+/* Navigare */
+.nav {
+    display: flex; justify-content: space-between; gap: 0.6rem;
+    padding: 1.2rem 2rem; border-top: 1px solid var(--border);
+}
+.btn {
+    padding: 0.6rem 1.3rem; border: none; border-radius: 8px;
+    font: inherit; font-weight: 600; cursor: pointer;
+    background: var(--accent); color: #fff;
+}
+.btn:hover { background: var(--accent-dark); }
+.btn--ghost { background: transparent; color: var(--muted); }
+.btn--ghost:hover { background: var(--bg); }
+.btn--primary { background: var(--ok); margin-left: auto; }
+.btn--primary:hover { background: #1f8e38; }
+.btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+#btnNext { margin-left: auto; }
+
+.loading { color: var(--muted); font-size: 0.9rem; }
+
+/* Grupuri repetabile la pasul 3 (ex: servicii, statistici) */
+.field-group {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem;
+    margin-bottom: 1.1rem;
+    background: #fafbfc;
+}
+.field-group > h4 { font-size: 0.95rem; margin-bottom: 0.6rem; }
+.group-item {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.7rem 0.8rem;
+    margin-bottom: 0.7rem;
+    background: var(--card);
+}
+.group-item__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.3rem; }
+.group-item__title { font-size: 0.8rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+.group-item__del { color: #e0245e; font-weight: 700; text-decoration: none; font-size: 1.1rem; padding: 0 0.3rem; }
+.group-item label { margin-bottom: 0.5rem; }
+.field-group > .btn { padding: 0.4rem 0.9rem; font-size: 0.85rem; }
+
+/* Configurare module (pas 5) */
+.module-config h3 { font-size: 1.05rem; margin-bottom: 0.3rem; }
+.schedule { margin-top: 1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.schedule__row {
+    display: grid;
+    grid-template-columns: 1fr auto auto auto;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+.schedule__day { margin: 0; font-weight: 600; display: flex; align-items: center; gap: 0.5rem; }
+.schedule__day input { width: auto; margin: 0; }
+.schedule__row input[type="time"] { width: auto; margin: 0; padding: 0.35rem 0.5rem; }
+.schedule__sep { color: var(--muted); }
+.schedule__row input[type="time"]:disabled { opacity: 0.4; }
+
+/* Editor produse + praguri discount (e-commerce) */
+.module-config h4 { font-size: 0.95rem; color: var(--text); margin-bottom: 0.4rem; }
+.prod-row, .tier-row {
+    display: grid;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+.prod-row { grid-template-columns: 1.4fr 0.7fr 1.6fr 1.4fr auto; }
+.tier-row { grid-template-columns: 1fr 1fr auto; max-width: 420px; }
+.prod-row input, .tier-row input { margin: 0; padding: 0.45rem 0.5rem; }
+.prod-del, .tier-del {
+    color: #e0245e; font-weight: 700; text-decoration: none;
+    font-size: 1.1rem; padding: 0 0.4rem;
+}
+#addProduct, #addTier { padding: 0.4rem 0.9rem; font-size: 0.85rem; }
+
+@media (max-width: 560px) {
+    .prod-row { grid-template-columns: 1fr 1fr; }
+    .prod-row .prod-del { grid-column: 2; justify-self: end; }
+}
+
+@media (max-width: 560px) {
+    .template-grid { grid-template-columns: 1fr; }
+    .steps li { min-width: auto; }
+    .steps li:not(.active) span { font-size: 0.8rem; }
+    .schedule__row { grid-template-columns: 1fr; gap: 0.4rem; }
+    .schedule__sep { display: none; }
+}

@@ -1,0 +1,37 @@
+{
+  "template_id": "hyperspace",
+  "modules": ["booking", "ecommerce"],
+  "fields": [
+    { "key": "intro_text", "label": "Text intro (sectiunea de start)", "type": "textarea", "required": true, "placeholder": "Bine ai venit! Suntem o afacere dedicata clientilor nostri." },
+
+    {
+      "type": "group", "key": "spotlights", "label": "Spotlight-uri (imagine + text)", "prefix": "spotlight", "max": 3,
+      "add_label": "Adauga spotlight",
+      "item_fields": [
+        { "key": "title", "label": "Titlu", "type": "text", "placeholder": "Servicii profesionale" },
+        { "key": "text", "label": "Text", "type": "textarea" }
+      ]
+    },
+
+    { "key": "services_title", "label": "Sectiunea servicii - titlu", "type": "text", "required": false, "default": "Ce oferim" },
+    { "key": "services_text", "label": "Sectiunea servicii - descriere", "type": "textarea", "required": false },
+
+    {
+      "type": "group", "key": "services", "label": "Servicii (cu iconita)", "prefix": "feature", "max": 6,
+      "add_label": "Adauga serviciu",
+      "item_fields": [
+        { "key": "title", "label": "Titlu", "type": "text" },
+        { "key": "text", "label": "Text", "type": "textarea" }
+      ]
+    },
+
+    { "key": "contact_text", "label": "Text sectiunea de contact", "type": "textarea", "required": false },
+    { "key": "phone", "label": "Telefon", "type": "tel", "required": true, "placeholder": "0740 123 456" },
+    { "key": "email", "label": "Email contact", "type": "email", "required": true, "placeholder": "contact@afacere.ro" },
+    { "key": "address", "label": "Adresa", "type": "text", "required": false, "placeholder": "Str. Exemplu nr. 1, Cluj-Napoca" },
+
+    { "key": "social_facebook", "label": "Link Facebook", "type": "url", "required": false },
+    { "key": "social_instagram", "label": "Link Instagram", "type": "url", "required": false },
+    { "key": "social_linkedin", "label": "Link LinkedIn", "type": "url", "required": false }
+  ]
+}

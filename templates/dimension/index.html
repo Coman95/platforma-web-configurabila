@@ -1,0 +1,271 @@
+<!DOCTYPE HTML>
+<!--
+	Dimension by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+	Placeholder-e {{cheie}} adaugate pentru platforma web configurabila.
+-->
+<html>
+	<head>
+		<title>{{business_name}}</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Header -->
+					<header id="header">
+						<div class="logo">
+							{{#logo_url}}<img src="{{logo_url}}" alt="{{business_name}}" style="max-width:4.75rem;max-height:4.75rem;border-radius:100%;" />{{/logo_url}}{{^logo_url}}<span class="icon fa-diamond"></span>{{/logo_url}}
+						</div>
+						<div class="content">
+							<div class="inner">
+								<h1>{{business_name}}</h1>
+								<p>{{header_subtitle}}</p>
+							</div>
+						</div>
+						<nav>
+							<ul>
+								<li><a href="#intro">Intro</a></li>
+								<li><a href="#work">Servicii</a></li>
+								<li><a href="#about">Despre</a></li>
+								{{#has_booking}}<li><a href="#booking">Programari</a></li>{{/has_booking}}
+								<li><a href="#contact">Contact</a></li>
+							</ul>
+						</nav>
+					</header>
+
+				<!-- Main -->
+					<div id="main">
+
+						<!-- Intro -->
+							<article id="intro">
+								<h2 class="major">{{intro_title}}</h2>
+								{{#intro_image}}<span class="image main"><img src="{{intro_image}}" alt="{{business_name}}" /></span>{{/intro_image}}
+								<p>{{intro_text}}</p>
+							</article>
+
+						<!-- Work -->
+							<article id="work">
+								<h2 class="major">{{work_title}}</h2>
+								{{#work_image}}<span class="image main"><img src="{{work_image}}" alt="{{business_name}}" /></span>{{/work_image}}
+								<p>{{work_text}}</p>
+							</article>
+
+						<!-- About -->
+							<article id="about">
+								<h2 class="major">{{about_title}}</h2>
+								{{#about_image}}<span class="image main"><img src="{{about_image}}" alt="{{business_name}}" /></span>{{/about_image}}
+								<p>{{about_text}}</p>
+							</article>
+
+						{{#has_booking}}
+						<!-- Programari (modul booking) -->
+							<article id="booking" data-tenant="{{tenant_slug}}">
+								<h2 class="major">Programari</h2>
+								<p>Alege un interval disponibil si completeaza datele tale pentru a face o programare.</p>
+								<form id="booking-form">
+									<div class="fields">
+										<div class="field half">
+											<label for="booking-day">Ziua</label>
+											<select name="day" id="booking-day" required>
+												<option value="">Se incarca...</option>
+											</select>
+										</div>
+										<div class="field half">
+											<label for="booking-slot">Interval orar</label>
+											<select name="slot" id="booking-slot" required disabled>
+												<option value="">Alege intai ziua</option>
+											</select>
+										</div>
+										<div class="field half">
+											<label for="booking-name">Nume</label>
+											<input type="text" name="name" id="booking-name" required />
+										</div>
+										<div class="field half">
+											<label for="booking-email">Email</label>
+											<input type="email" name="email" id="booking-email" required />
+										</div>
+										<div class="field">
+											<label for="booking-phone">Telefon</label>
+											<input type="tel" name="phone" id="booking-phone" />
+										</div>
+									</div>
+									<ul class="actions">
+										<li><input type="submit" value="Rezerva" class="primary" /></li>
+									</ul>
+								</form>
+								<p id="booking-msg"></p>
+							</article>
+						{{/has_booking}}
+
+						<!-- Contact -->
+							<article id="contact">
+								<h2 class="major">Contact</h2>
+								<p>{{contact_text}}</p>
+								<form method="post" action="/api/contact">
+									<input type="hidden" name="tenant" value="{{business_name}}" />
+									<div class="fields">
+										<div class="field half">
+											<label for="name">Nume</label>
+											<input type="text" name="name" id="name" />
+										</div>
+										<div class="field half">
+											<label for="email">Email</label>
+											<input type="email" name="email" id="email" />
+										</div>
+										<div class="field">
+											<label for="message">Mesaj</label>
+											<textarea name="message" id="message" rows="4"></textarea>
+										</div>
+									</div>
+									<ul class="actions">
+										<li><input type="submit" value="Trimite mesaj" class="primary" /></li>
+										<li><input type="reset" value="Reseteaza" /></li>
+									</ul>
+								</form>
+								<ul class="contact-info">
+									<li>Telefon: {{phone}}</li>
+									<li>Email: <a href="mailto:{{email}}">{{email}}</a></li>
+									<li>Adresa: {{address}}</li>
+								</ul>
+								<ul class="icons">
+									<li><a href="{{social_facebook}}" class="icon fa-facebook"><span class="label">Facebook</span></a></li>
+									<li><a href="{{social_instagram}}" class="icon fa-instagram"><span class="label">Instagram</span></a></li>
+									<li><a href="{{social_linkedin}}" class="icon fa-linkedin"><span class="label">LinkedIn</span></a></li>
+								</ul>
+							</article>
+
+					</div>
+
+				<!-- Footer -->
+					<footer id="footer">
+						<p class="copyright">&copy; {{business_name}}. Design: <a href="https://html5up.net">HTML5 UP</a>.</p>
+					</footer>
+
+			</div>
+
+		<!-- BG -->
+			<div id="bg"></div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+		{{#has_booking}}
+		<!-- Logica modul booking (vanilla JS, fara librarii extra) -->
+			<script>
+				(function () {
+					var article = document.getElementById('booking');
+					if (!article) return;
+					var tenant = article.getAttribute('data-tenant');
+					var daySel = document.getElementById('booking-day');
+					var slotSel = document.getElementById('booking-slot');
+					var form = document.getElementById('booking-form');
+					var msg = document.getElementById('booking-msg');
+					var days = [];
+
+					// Incarca zilele cu sloturi si populeaza select-ul de zi.
+					function loadDays() {
+						fetch('/api/booking/slots', {
+							method: 'POST',
+							headers: { 'Content-Type': 'application/json' },
+							body: JSON.stringify({ tenant: tenant })
+						})
+						.then(function (r) { return r.json(); })
+						.then(function (data) {
+							days = (data && data.days) || [];
+							daySel.innerHTML = '';
+							if (!days.length) {
+								daySel.innerHTML = '<option value="">Nu exista zile disponibile</option>';
+								slotSel.innerHTML = '<option value="">—</option>';
+								slotSel.disabled = true;
+								return;
+							}
+							daySel.innerHTML = '<option value="">Alege ziua</option>';
+							days.forEach(function (d) {
+								var o = document.createElement('option');
+								o.value = d.date;
+								var full = d.available_count === 0;
+								o.textContent = d.label + (full ? ' (complet)' : ' (' + d.available_count + ' libere)');
+								o.disabled = full; // ziua complet rezervata -> dezactivata
+								daySel.appendChild(o);
+							});
+							resetSlots('Alege intai ziua');
+						})
+						.catch(function () {
+							daySel.innerHTML = '<option value="">Eroare la incarcare</option>';
+						});
+					}
+
+					function resetSlots(placeholder) {
+						slotSel.innerHTML = '<option value="">' + placeholder + '</option>';
+						slotSel.disabled = true;
+					}
+
+					// La alegerea zilei, populeaza intervalele orare (cele luate -> dezactivate).
+					daySel.addEventListener('change', function () {
+						var day = days.filter(function (d) { return d.date === daySel.value; })[0];
+						if (!day) { resetSlots('Alege intai ziua'); return; }
+						slotSel.innerHTML = '<option value="">Alege intervalul</option>';
+						day.slots.forEach(function (s) {
+							var o = document.createElement('option');
+							o.value = s.id;
+							o.textContent = s.start_time + ' - ' + s.end_time + (s.available ? '' : ' (ocupat)');
+							o.disabled = !s.available;
+							slotSel.appendChild(o);
+						});
+						slotSel.disabled = false;
+					});
+
+					form.addEventListener('submit', function (e) {
+						e.preventDefault();
+						msg.textContent = '';
+						var payload = {
+							tenant: tenant,
+							slot_id: slotSel.value,
+							client_name: document.getElementById('booking-name').value,
+							client_email: document.getElementById('booking-email').value,
+							client_phone: document.getElementById('booking-phone').value
+						};
+						if (!payload.slot_id) { msg.textContent = 'Alege ziua si intervalul.'; return; }
+
+						fetch('/api/booking/reserve', {
+							method: 'POST',
+							headers: { 'Content-Type': 'application/json' },
+							body: JSON.stringify(payload)
+						})
+						.then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+						.then(function (res) {
+							if (res.ok) {
+								msg.style.color = '#7ee787';
+								msg.textContent = 'Programare confirmata! Multumim.';
+								form.reset();
+								loadDays();
+							} else {
+								msg.style.color = '#ff7b72';
+								msg.textContent = (res.d && res.d.error) || 'Rezervare esuata.';
+								loadDays();
+							}
+						})
+						.catch(function () {
+							msg.style.color = '#ff7b72';
+							msg.textContent = 'Eroare de retea.';
+						});
+					});
+
+					loadDays();
+				})();
+			</script>
+		{{/has_booking}}
+
+	</body>
+</html>

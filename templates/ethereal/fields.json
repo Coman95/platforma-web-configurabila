@@ -1,0 +1,38 @@
+{
+  "template_id": "ethereal",
+  "modules": [],
+  "fields": [
+    { "key": "banner_text", "label": "Banner - text de intampinare", "type": "textarea", "required": true, "placeholder": "Bine ai venit pe site-ul nostru!" },
+
+    {
+      "type": "group", "key": "spotlights", "label": "Spotlight-uri (imagine + text)", "prefix": "spotlight", "max": 2,
+      "add_label": "Adauga spotlight",
+      "item_fields": [
+        { "key": "title", "label": "Titlu", "type": "text" },
+        { "key": "text", "label": "Text", "type": "textarea" }
+      ]
+    },
+
+    { "key": "features_title", "label": "Sectiunea iconite - titlu", "type": "text", "required": false, "default": "Ce oferim" },
+    { "key": "features_text", "label": "Sectiunea iconite - text", "type": "textarea", "required": false },
+    {
+      "type": "group", "key": "icons", "label": "Iconite (etichete)", "prefix": "icon", "max": 6,
+      "add_label": "Adauga iconita",
+      "item_fields": [
+        { "key": "label", "label": "Eticheta", "type": "text" }
+      ]
+    },
+
+    { "key": "gallery_title", "label": "Galerie - titlu", "type": "text", "required": false, "default": "Galerie" },
+    { "key": "gallery_text", "label": "Galerie - text", "type": "textarea", "required": false },
+
+    { "key": "contact_text", "label": "Text sectiunea de contact", "type": "textarea", "required": false },
+    { "key": "phone", "label": "Telefon", "type": "tel", "required": true, "placeholder": "0740 123 456" },
+    { "key": "email", "label": "Email contact", "type": "email", "required": true, "placeholder": "contact@afacere.ro" },
+    { "key": "address", "label": "Adresa", "type": "text", "required": false, "placeholder": "Str. Exemplu nr. 1, Cluj-Napoca" },
+
+    { "key": "social_facebook", "label": "Link Facebook", "type": "url", "required": false },
+    { "key": "social_instagram", "label": "Link Instagram", "type": "url", "required": false },
+    { "key": "social_linkedin", "label": "Link LinkedIn", "type": "url", "required": false }
+  ]
+}

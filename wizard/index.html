@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Creeaza-ti site-ul &middot; Wizard</title>
+    <link rel="stylesheet" href="/wizard/wizard.css" />
+</head>
+<body>
+    <div class="wizard">
+        <header class="wizard__header">
+            <h1>Creeaza-ti site-ul de prezentare</h1>
+            <p>Completeaza pasii de mai jos. Nu sunt necesare cunostinte tehnice.</p>
+        </header>
+
+        <!-- Indicator pasi -->
+        <ol class="steps" id="stepsIndicator">
+            <li data-step="1"><span>1</span> Template</li>
+            <li data-step="2"><span>2</span> Branding</li>
+            <li data-step="3"><span>3</span> Detalii</li>
+            <li data-step="4"><span>4</span> Module</li>
+            <li data-step="5"><span>5</span> Publicare</li>
+        </ol>
+
+        <form id="wizardForm" novalidate>
+            <!-- Pas 1: Template -->
+            <section class="step" data-step="1">
+                <h2>1. Alege un template</h2>
+                <p class="hint">Vei putea previzualiza demo-ul live al fiecaruia.</p>
+                <div class="template-grid" id="templateGrid">
+                    <p class="loading">Se incarca template-urile...</p>
+                </div>
+            </section>
+
+            <!-- Pas 2: Branding -->
+            <section class="step" data-step="2" hidden>
+                <h2>2. Branding</h2>
+                <label>
+                    Nume afacere <span class="req">*</span>
+                    <input type="text" name="business_name" required placeholder="Salon Aura" />
+                </label>
+                <label>
+                    Descriere scurta
+                    <input type="text" name="description" placeholder="Frumusete si relaxare" />
+                </label>
+                <label>
+                    URL logo (optional)
+                    <input type="url" name="logo_url" placeholder="https://.../logo.png" />
+                </label>
+            </section>
+
+            <!-- Pas 3: Campuri specifice template-ului -->
+            <section class="step" data-step="3" hidden>
+                <h2>3. Detalii afacere</h2>
+                <p class="hint">Campurile depind de template-ul ales.</p>
+                <div id="dynamicFields"></div>
+            </section>
+
+            <!-- Pas 4: Module -->
+            <section class="step" data-step="4" hidden>
+                <h2>4. Module optionale</h2>
+                <p class="hint">Contra cost, in functie de complexitate.</p>
+                <div class="module-list" id="moduleList">
+                    <p class="loading">Se incarca modulele...</p>
+                </div>
+            </section>
+
+            <!-- Pas 5: Configurare module si publicare -->
+            <section class="step" data-step="5" hidden>
+                <h2>5. Configurare module si publicare</h2>
+                <div id="moduleConfig"></div>
+                <div class="publish-result" id="publishResult" hidden></div>
+            </section>
+
+            <!-- Navigare -->
+            <div class="nav">
+                <button type="button" class="btn btn--ghost" id="btnPrev" hidden>&larr; Inapoi</button>
+                <button type="button" class="btn" id="btnNext">Continua &rarr;</button>
+                <button type="button" class="btn btn--primary" id="btnPublish" hidden>Publica site-ul</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="/wizard/wizard.js"></script>
+</body>
+</html>

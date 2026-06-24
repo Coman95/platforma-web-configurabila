@@ -1,0 +1,47 @@
+{
+  "template_id": "stellar",
+  "modules": ["booking", "ecommerce"],
+  "fields": [
+    { "key": "header_subtitle", "label": "Subtitlu antet", "type": "text", "required": false, "placeholder": "Servicii de calitate pentru tine" },
+
+    { "key": "intro_title", "label": "Intro - titlu", "type": "text", "required": false, "default": "Bine ai venit" },
+    { "key": "intro_text", "label": "Intro - text", "type": "textarea", "required": true },
+
+    { "key": "first_title", "label": "Servicii - titlu sectiune", "type": "text", "required": false, "default": "Serviciile noastre" },
+    {
+      "type": "group", "key": "services", "label": "Servicii", "prefix": "feature", "max": 3,
+      "add_label": "Adauga serviciu",
+      "item_fields": [
+        { "key": "title", "label": "Titlu", "type": "text" },
+        { "key": "text", "label": "Descriere", "type": "textarea" }
+      ]
+    },
+
+    { "key": "second_title", "label": "Despre - titlu", "type": "text", "required": false, "default": "Despre noi" },
+    { "key": "second_subtitle", "label": "Despre - subtitlu", "type": "text", "required": false },
+    { "key": "second_text", "label": "Despre - text lung", "type": "textarea", "required": false },
+
+    {
+      "type": "group", "key": "stats", "label": "Statistici (cifre cheie)", "prefix": "stat", "max": 5,
+      "add_label": "Adauga statistica",
+      "item_fields": [
+        { "key": "value", "label": "Valoare", "type": "text", "placeholder": "500+" },
+        { "key": "label", "label": "Eticheta", "type": "text", "placeholder": "Clienti" }
+      ]
+    },
+
+    { "key": "cta_title", "label": "Call-to-action - titlu", "type": "text", "required": false, "default": "Hai sa colaboram" },
+    { "key": "cta_text", "label": "Call-to-action - text", "type": "textarea", "required": false },
+
+    { "key": "footer_about_title", "label": "Footer - titlu despre", "type": "text", "required": false },
+    { "key": "footer_about_text", "label": "Footer - text despre", "type": "textarea", "required": false },
+
+    { "key": "phone", "label": "Telefon", "type": "tel", "required": true, "placeholder": "0740 123 456" },
+    { "key": "email", "label": "Email contact", "type": "email", "required": true, "placeholder": "contact@afacere.ro" },
+    { "key": "address", "label": "Adresa", "type": "text", "required": false, "placeholder": "Str. Exemplu nr. 1, Cluj-Napoca" },
+
+    { "key": "social_facebook", "label": "Link Facebook", "type": "url", "required": false },
+    { "key": "social_instagram", "label": "Link Instagram", "type": "url", "required": false },
+    { "key": "social_linkedin", "label": "Link LinkedIn", "type": "url", "required": false }
+  ]
+}

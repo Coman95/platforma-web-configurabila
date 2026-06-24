@@ -1,0 +1,10 @@
+# Fisiere generate la rulare
+/database/*.sqlite
+/configs/*.json
+/public/sites/*
+/sites/
+
+# Pastreaza folderele goale in repo
+!/database/.gitkeep
+!/configs/.gitkeep
+!/public/sites/.gitkeep

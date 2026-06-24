@@ -1,0 +1,26 @@
+# Toate cererile sunt rutate catre index.php (front controller).
+# Fisierele si directoarele reale (CSS, JS, imagini, site-uri generate)
+# sunt servite direct.
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Daca proiectul ruleaza intr-un subfolder, ajusteaza RewriteBase.
+    # RewriteBase /
+
+    # Nu rescrie cererile catre fisiere sau directoare existente.
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Restul -> index.php
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+# Protejeaza fisierele sensibile.
+<FilesMatch "\.(sqlite|json|md)$">
+    Require all denied
+</FilesMatch>
+
+# Securitate de baza
+Options -Indexes

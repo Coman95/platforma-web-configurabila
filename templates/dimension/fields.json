@@ -1,0 +1,28 @@
+{
+  "template_id": "dimension",
+  "modules": ["booking"],
+  "fields": [
+    { "key": "header_subtitle", "label": "Subtitlu (sub numele afacerii)", "type": "text", "required": false, "placeholder": "Servicii de calitate in Cluj-Napoca" },
+
+    { "key": "intro_title", "label": "Intro - titlu", "type": "text", "required": false, "default": "Bine ai venit" },
+    { "key": "intro_text", "label": "Intro - text", "type": "textarea", "required": true },
+    { "key": "intro_image", "label": "Intro - imagine (URL, optional)", "type": "url", "required": false, "placeholder": "https://.../poza.jpg" },
+
+    { "key": "work_title", "label": "Servicii - titlu", "type": "text", "required": false, "default": "Servicii" },
+    { "key": "work_text", "label": "Servicii - text", "type": "textarea", "required": false },
+    { "key": "work_image", "label": "Servicii - imagine (URL, optional)", "type": "url", "required": false, "placeholder": "https://.../poza.jpg" },
+
+    { "key": "about_title", "label": "Despre - titlu", "type": "text", "required": false, "default": "Despre noi" },
+    { "key": "about_text", "label": "Despre - text", "type": "textarea", "required": false },
+    { "key": "about_image", "label": "Despre - imagine (URL, optional)", "type": "url", "required": false, "placeholder": "https://.../poza.jpg" },
+
+    { "key": "contact_text", "label": "Text sectiunea de contact", "type": "textarea", "required": false },
+    { "key": "phone", "label": "Telefon", "type": "tel", "required": true, "placeholder": "0740 123 456" },
+    { "key": "email", "label": "Email contact", "type": "email", "required": true, "placeholder": "contact@afacere.ro" },
+    { "key": "address", "label": "Adresa", "type": "text", "required": false, "placeholder": "Str. Exemplu nr. 1, Cluj-Napoca" },
+
+    { "key": "social_facebook", "label": "Link Facebook", "type": "url", "required": false },
+    { "key": "social_instagram", "label": "Link Instagram", "type": "url", "required": false },
+    { "key": "social_linkedin", "label": "Link LinkedIn", "type": "url", "required": false }
+  ]
+}

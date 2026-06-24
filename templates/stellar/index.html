@@ -1,0 +1,462 @@
+<!DOCTYPE HTML>
+<!--
+	Stellar by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+	Placeholder-e {{cheie}} adaugate pentru platforma web configurabila.
+-->
+<html>
+	<head>
+		<title>{{business_name}}</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Header -->
+					<header id="header" class="alt">
+						<span class="logo">{{#logo_url}}<img src="{{logo_url}}" alt="{{business_name}}" />{{/logo_url}}{{^logo_url}}<img src="images/logo.svg" alt="" />{{/logo_url}}</span>
+						<h1>{{business_name}}</h1>
+						<p>{{header_subtitle}}</p>
+					</header>
+
+				<!-- Nav -->
+					<nav id="nav">
+						<ul>
+							<li><a href="#intro" class="active">Acasa</a></li>
+							<li><a href="#first">Servicii</a></li>
+							<li><a href="#second">Despre</a></li>
+							{{#has_ecommerce}}<li><a href="#shop">Magazin</a></li>{{/has_ecommerce}}
+							{{#has_booking}}<li><a href="#booking">Programari</a></li>{{/has_booking}}
+							<li><a href="#cta">Contact</a></li>
+						</ul>
+					</nav>
+
+				<!-- Main -->
+					<div id="main">
+
+						<!-- Introduction -->
+							<section id="intro" class="main">
+								<div class="spotlight">
+									<div class="content">
+										<header class="major">
+											<h2>{{intro_title}}</h2>
+										</header>
+										<p>{{intro_text}}</p>
+										<ul class="actions">
+											<li><a href="#cta" class="button">Contacteaza-ne</a></li>
+										</ul>
+									</div>
+									<span class="image"><img src="images/pic01.jpg" alt="" /></span>
+								</div>
+							</section>
+
+						<!-- First Section -->
+							<section id="first" class="main special">
+								<header class="major">
+									<h2>{{first_title}}</h2>
+								</header>
+								<ul class="features">
+									{{#feature1_title}}<li>
+										<span class="icon major style1 fa-code"></span>
+										<h3>{{feature1_title}}</h3>
+										<p>{{feature1_text}}</p>
+									</li>{{/feature1_title}}
+									{{#feature2_title}}<li>
+										<span class="icon major style3 fa-copy"></span>
+										<h3>{{feature2_title}}</h3>
+										<p>{{feature2_text}}</p>
+									</li>{{/feature2_title}}
+									{{#feature3_title}}<li>
+										<span class="icon major style5 fa-diamond"></span>
+										<h3>{{feature3_title}}</h3>
+										<p>{{feature3_text}}</p>
+									</li>{{/feature3_title}}
+								</ul>
+							</section>
+
+						<!-- Second Section -->
+							<section id="second" class="main special">
+								<header class="major">
+									<h2>{{second_title}}</h2>
+									<p>{{second_subtitle}}</p>
+								</header>
+								<ul class="statistics">
+									{{#stat1_value}}<li class="style1">
+										<span class="icon fa-code-fork"></span>
+										<strong>{{stat1_value}}</strong> {{stat1_label}}
+									</li>{{/stat1_value}}
+									{{#stat2_value}}<li class="style2">
+										<span class="icon fa-folder-open-o"></span>
+										<strong>{{stat2_value}}</strong> {{stat2_label}}
+									</li>{{/stat2_value}}
+									{{#stat3_value}}<li class="style3">
+										<span class="icon fa-signal"></span>
+										<strong>{{stat3_value}}</strong> {{stat3_label}}
+									</li>{{/stat3_value}}
+									{{#stat4_value}}<li class="style4">
+										<span class="icon fa-laptop"></span>
+										<strong>{{stat4_value}}</strong> {{stat4_label}}
+									</li>{{/stat4_value}}
+									{{#stat5_value}}<li class="style5">
+										<span class="icon fa-diamond"></span>
+										<strong>{{stat5_value}}</strong> {{stat5_label}}
+									</li>{{/stat5_value}}
+								</ul>
+								<p class="content">{{second_text}}</p>
+							</section>
+
+						{{#has_ecommerce}}
+						<!-- Magazin online (modul e-commerce) -->
+							<section id="shop" class="main special" data-tenant="{{tenant_slug}}" data-currency="{{ecommerce_currency}}" data-products="{{ecommerce_products_json}}">
+								<header class="major">
+									<h2>Magazin</h2>
+									<p>Adauga produsele dorite in cos si trimite comanda. Te contactam pentru confirmare.</p>
+								</header>
+								<div id="shop-grid" class="features"></div>
+								<div id="shop-cart">
+									<h3>Cosul tau</h3>
+									<table id="cart-table"><tbody></tbody></table>
+									<p id="cart-empty">Cosul este gol.</p>
+									<form id="order-form">
+										<div class="fields">
+											<div class="field half">
+												<label for="order-name">Nume</label>
+												<input type="text" id="order-name" required />
+											</div>
+											<div class="field half">
+												<label for="order-email">Email</label>
+												<input type="email" id="order-email" required />
+											</div>
+											<div class="field">
+												<label for="order-phone">Telefon</label>
+												<input type="tel" id="order-phone" />
+											</div>
+										</div>
+										<ul class="actions">
+											<li><input type="submit" value="Trimite comanda" class="button primary" /></li>
+										</ul>
+									</form>
+									<p id="order-msg"></p>
+								</div>
+							</section>
+						{{/has_ecommerce}}
+
+						{{#has_booking}}
+						<!-- Programari (modul booking) -->
+							<section id="booking" class="main special" data-tenant="{{tenant_slug}}">
+								<header class="major">
+									<h2>Programari</h2>
+									<p>Alege ziua si intervalul disponibil pentru a face o programare.</p>
+								</header>
+								<form id="booking-form">
+									<div class="fields">
+										<div class="field half">
+											<label for="booking-day">Ziua</label>
+											<select name="day" id="booking-day" required>
+												<option value="">Se incarca...</option>
+											</select>
+										</div>
+										<div class="field half">
+											<label for="booking-slot">Interval orar</label>
+											<select name="slot" id="booking-slot" required disabled>
+												<option value="">Alege intai ziua</option>
+											</select>
+										</div>
+										<div class="field half">
+											<label for="booking-name">Nume</label>
+											<input type="text" name="name" id="booking-name" required />
+										</div>
+										<div class="field half">
+											<label for="booking-email">Email</label>
+											<input type="email" name="email" id="booking-email" required />
+										</div>
+										<div class="field">
+											<label for="booking-phone">Telefon</label>
+											<input type="tel" name="phone" id="booking-phone" />
+										</div>
+									</div>
+									<ul class="actions">
+										<li><input type="submit" value="Rezerva" class="button primary" /></li>
+									</ul>
+								</form>
+								<p id="booking-msg"></p>
+							</section>
+						{{/has_booking}}
+
+						<!-- Get Started -->
+							<section id="cta" class="main special">
+								<header class="major">
+									<h2>{{cta_title}}</h2>
+									<p>{{cta_text}}</p>
+								</header>
+								<footer class="major">
+									<ul class="actions special">
+										<li><a href="mailto:{{email}}" class="button primary">Scrie-ne</a></li>
+										<li><a href="tel:{{phone}}" class="button">Suna acum</a></li>
+									</ul>
+								</footer>
+							</section>
+
+					</div>
+
+				<!-- Footer -->
+					<footer id="footer">
+						<section>
+							<h2>{{footer_about_title}}</h2>
+							<p>{{footer_about_text}}</p>
+						</section>
+						<section>
+							<h2>Contact</h2>
+							<dl class="alt">
+								<dt>Adresa</dt>
+								<dd>{{address}}</dd>
+								<dt>Telefon</dt>
+								<dd>{{phone}}</dd>
+								<dt>Email</dt>
+								<dd><a href="mailto:{{email}}">{{email}}</a></dd>
+							</dl>
+							<ul class="icons">
+								<li><a href="{{social_facebook}}" class="icon fa-facebook alt"><span class="label">Facebook</span></a></li>
+								<li><a href="{{social_instagram}}" class="icon fa-instagram alt"><span class="label">Instagram</span></a></li>
+								<li><a href="{{social_linkedin}}" class="icon fa-linkedin alt"><span class="label">LinkedIn</span></a></li>
+							</ul>
+						</section>
+						<p class="copyright">&copy; {{business_name}}. Design: <a href="https://html5up.net">HTML5 UP</a>.</p>
+					</footer>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.scrollex.min.js"></script>
+			<script src="assets/js/jquery.scrolly.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+		{{#has_ecommerce}}
+		<!-- Logica modul e-commerce (vanilla JS, fara librarii extra) -->
+			<script>
+				(function () {
+					var shop = document.getElementById('shop');
+					if (!shop) return;
+					var tenant = shop.getAttribute('data-tenant');
+					var currency = shop.getAttribute('data-currency') || 'RON';
+					var products = [];
+					try { products = JSON.parse(shop.getAttribute('data-products') || '[]'); } catch (e) { products = []; }
+
+					var grid = document.getElementById('shop-grid');
+					var cartBody = document.querySelector('#cart-table tbody');
+					var cartEmpty = document.getElementById('cart-empty');
+					var form = document.getElementById('order-form');
+					var msg = document.getElementById('order-msg');
+					var cart = {}; // product_id -> qty
+
+					function money(v) { return Number(v).toFixed(2) + ' ' + currency; }
+
+					// Randeaza grila de produse.
+					products.forEach(function (p) {
+						var card = document.createElement('section');
+						card.innerHTML =
+							(p.image ? '<img src="' + p.image + '" alt="" style="width:100%;height:160px;object-fit:cover;border-radius:6px;margin-bottom:0.5rem;" onerror="this.style.display=\'none\'" />' : '') +
+							'<h3>' + p.name + '</h3>' +
+							'<p>' + (p.description || '') + '</p>' +
+							'<p><strong>' + money(p.price) + '</strong></p>' +
+							'<a href="#" class="button small" data-add="' + p.id + '">Adauga in cos</a>';
+						grid.appendChild(card);
+					});
+
+					grid.addEventListener('click', function (e) {
+						var btn = e.target.closest('[data-add]');
+						if (!btn) return;
+						e.preventDefault();
+						var id = btn.getAttribute('data-add');
+						cart[id] = (cart[id] || 0) + 1;
+						renderCart();
+					});
+
+					function renderCart() {
+						cartBody.innerHTML = '';
+						var ids = Object.keys(cart);
+						if (!ids.length) { cartEmpty.style.display = ''; return; }
+						cartEmpty.style.display = 'none';
+						var subtotal = 0;
+						ids.forEach(function (id) {
+							var p = products[id];
+							var qty = cart[id];
+							var line = p.price * qty;
+							subtotal += line;
+							var tr = document.createElement('tr');
+							tr.innerHTML =
+								'<td>' + p.name + '</td>' +
+								'<td>' + money(p.price) + '</td>' +
+								'<td><a href="#" data-dec="' + id + '">−</a> ' + qty + ' <a href="#" data-inc="' + id + '">+</a></td>' +
+								'<td>' + money(line) + '</td>' +
+								'<td><a href="#" data-del="' + id + '">×</a></td>';
+							cartBody.appendChild(tr);
+						});
+						var tr = document.createElement('tr');
+						tr.innerHTML = '<td colspan="3"><strong>Subtotal</strong></td><td colspan="2"><strong>' + money(subtotal) + '</strong></td>';
+						cartBody.appendChild(tr);
+					}
+
+					cartBody.addEventListener('click', function (e) {
+						var t = e.target;
+						if (t.dataset.inc) { cart[t.dataset.inc]++; e.preventDefault(); renderCart(); }
+						else if (t.dataset.dec) { if (--cart[t.dataset.dec] <= 0) delete cart[t.dataset.dec]; e.preventDefault(); renderCart(); }
+						else if (t.dataset.del) { delete cart[t.dataset.del]; e.preventDefault(); renderCart(); }
+					});
+
+					form.addEventListener('submit', function (e) {
+						e.preventDefault();
+						msg.textContent = '';
+						var items = Object.keys(cart).map(function (id) { return { product_id: parseInt(id, 10), qty: cart[id] }; });
+						if (!items.length) { msg.textContent = 'Cosul este gol.'; return; }
+						var payload = {
+							tenant: tenant,
+							client_name: document.getElementById('order-name').value,
+							client_email: document.getElementById('order-email').value,
+							client_phone: document.getElementById('order-phone').value,
+							items: items
+						};
+						fetch('/api/order', {
+							method: 'POST',
+							headers: { 'Content-Type': 'application/json' },
+							body: JSON.stringify(payload)
+						})
+						.then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+						.then(function (res) {
+							if (res.ok) {
+								msg.style.color = '#7ee787';
+								var d = res.d;
+								msg.innerHTML = 'Comanda #' + d.order_id + ' trimisa! Subtotal ' + money(d.subtotal) +
+									(d.discount > 0 ? ', discount ' + money(d.discount) + ' (' + d.label + ')' : '') +
+									', <strong>total ' + money(d.total) + '</strong>. Multumim!';
+								cart = {}; renderCart(); form.reset();
+							} else {
+								msg.style.color = '#ff7b72';
+								msg.textContent = (res.d && res.d.error) || 'Comanda esuata.';
+							}
+						})
+						.catch(function () { msg.style.color = '#ff7b72'; msg.textContent = 'Eroare de retea.'; });
+					});
+
+					renderCart();
+				})();
+			</script>
+		{{/has_ecommerce}}
+
+		{{#has_booking}}
+		<!-- Logica modul booking (vanilla JS, fara librarii extra) -->
+			<script>
+				(function () {
+					var article = document.getElementById('booking');
+					if (!article) return;
+					var tenant = article.getAttribute('data-tenant');
+					var daySel = document.getElementById('booking-day');
+					var slotSel = document.getElementById('booking-slot');
+					var form = document.getElementById('booking-form');
+					var msg = document.getElementById('booking-msg');
+					var days = [];
+
+					function loadDays() {
+						fetch('/api/booking/slots', {
+							method: 'POST',
+							headers: { 'Content-Type': 'application/json' },
+							body: JSON.stringify({ tenant: tenant })
+						})
+						.then(function (r) { return r.json(); })
+						.then(function (data) {
+							days = (data && data.days) || [];
+							daySel.innerHTML = '';
+							if (!days.length) {
+								daySel.innerHTML = '<option value="">Nu exista zile disponibile</option>';
+								slotSel.innerHTML = '<option value="">—</option>';
+								slotSel.disabled = true;
+								return;
+							}
+							daySel.innerHTML = '<option value="">Alege ziua</option>';
+							days.forEach(function (d) {
+								var o = document.createElement('option');
+								o.value = d.date;
+								var full = d.available_count === 0;
+								o.textContent = d.label + (full ? ' (complet)' : ' (' + d.available_count + ' libere)');
+								o.disabled = full;
+								daySel.appendChild(o);
+							});
+							resetSlots('Alege intai ziua');
+						})
+						.catch(function () {
+							daySel.innerHTML = '<option value="">Eroare la incarcare</option>';
+						});
+					}
+
+					function resetSlots(placeholder) {
+						slotSel.innerHTML = '<option value="">' + placeholder + '</option>';
+						slotSel.disabled = true;
+					}
+
+					daySel.addEventListener('change', function () {
+						var day = days.filter(function (d) { return d.date === daySel.value; })[0];
+						if (!day) { resetSlots('Alege intai ziua'); return; }
+						slotSel.innerHTML = '<option value="">Alege intervalul</option>';
+						day.slots.forEach(function (s) {
+							var o = document.createElement('option');
+							o.value = s.id;
+							o.textContent = s.start_time + ' - ' + s.end_time + (s.available ? '' : ' (ocupat)');
+							o.disabled = !s.available;
+							slotSel.appendChild(o);
+						});
+						slotSel.disabled = false;
+					});
+
+					form.addEventListener('submit', function (e) {
+						e.preventDefault();
+						msg.textContent = '';
+						var payload = {
+							tenant: tenant,
+							slot_id: slotSel.value,
+							client_name: document.getElementById('booking-name').value,
+							client_email: document.getElementById('booking-email').value,
+							client_phone: document.getElementById('booking-phone').value
+						};
+						if (!payload.slot_id) { msg.textContent = 'Alege ziua si intervalul.'; return; }
+
+						fetch('/api/booking/reserve', {
+							method: 'POST',
+							headers: { 'Content-Type': 'application/json' },
+							body: JSON.stringify(payload)
+						})
+						.then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+						.then(function (res) {
+							if (res.ok) {
+								msg.style.color = '#7ee787';
+								msg.textContent = 'Programare confirmata! Multumim.';
+								form.reset();
+								loadDays();
+							} else {
+								msg.style.color = '#ff7b72';
+								msg.textContent = (res.d && res.d.error) || 'Rezervare esuata.';
+								loadDays();
+							}
+						})
+						.catch(function () {
+							msg.style.color = '#ff7b72';
+							msg.textContent = 'Eroare de retea.';
+						});
+					});
+
+					loadDays();
+				})();
+			</script>
+		{{/has_booking}}
+
+	</body>
+</html>
